@@ -1,0 +1,40 @@
+{
+  "name": "book-crawler-mcp",
+  "version": "1.0.0",
+  "description": "Auto-crawl PDF books and publish to Gumroad with AI-generated listings",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "book-crawler-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node --esm src/index.ts",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "crawler",
+    "gumroad",
+    "pdf",
+    "automation",
+    "arxiv",
+    "github"
+  ],
+  "author": "LiZhuBin",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@anthropic-ai/sdk": "^0.30.0",
+    "pdf-parse": "^1.1.1",
+    "turndown": "^7.1.3",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/turndown": "^5.0.5",
+    "typescript": "^5.7.0",
+    "ts-node": "^10.9.2"
+  }
+}
