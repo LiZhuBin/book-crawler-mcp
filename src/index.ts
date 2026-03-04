@@ -4,7 +4,6 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
-  Tool,
 } from '@modelcontextprotocol/sdk/types.js';
 import Anthropic from '@anthropic-ai/sdk';
 import pdf from 'pdf-parse';
@@ -27,7 +26,7 @@ const config = {
 };
 
 // MCP Tools definition
-const TOOLS: Tool[] = [
+const TOOLS = [
   {
     name: 'fetch_arxiv_papers',
     description: 'Fetch trending or search results from arXiv for specific categories',
@@ -386,7 +385,7 @@ class ContentGenerator {
   private anthropic: Anthropic;
 
   constructor(apiKey: string) {
-    this.anthropics = new Anthropic({ apiKey });
+    this.anthropic = new Anthropic({ apiKey });
   }
 
   async generateListing(content: string, title?: string, author?: string, category?: string): Promise<{
@@ -425,13 +424,13 @@ Respond in JSON format only:
   "tags": ["tag1", "tag2"]
 }`;
 
-    const response = await this.anthropics.messages.create({
+    const response = await this.anthropic.messages.create({
       model: 'claude-sonnet-4-20250514',
       max_tokens: 1024,
       messages: [{ role: 'user', content: prompt }],
     });
 
-    const text = response.content[0].text;
+    const text = 'text' in response.content[0] ? response.content[0].text : '';
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
       throw new Error('Failed to parse AI response');
@@ -645,7 +644,7 @@ async function main() {
   if (!config.gumroadAccessToken) {
     console.error('Warning: GUMROAD_ACCESS_TOKEN not set');
   }
-  if (!config.anthropicsApiKey) {
+  if (!config.anthropicApiKey) {
     console.error('Warning: ANTHROPIC_API_KEY not set');
   }
 
